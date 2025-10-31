@@ -17,6 +17,7 @@ Frontend je separátní a komunikuje s backendem pouze přes API.
 
 ## 📂 Struktura projektu
 
+```
 freelacms/ # Backend + admin panel
 ├─ db/
 │ └─ freelacms.db # SQLite databázový soubor
@@ -38,12 +39,13 @@ frontend/ # Separátní frontend
 ├─ index.html # Hlavní stránka webu
 ├─ article.html # Stránka konkrétního článku
 └─ js/app.js # Volání API a render článků
+```
 
 ---
 
 ## 🗄️ Databázové tabulky (SQLite)
 
-sql
+``` sql
 CREATE TABLE users (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   username TEXT NOT NULL,
@@ -68,7 +70,7 @@ CREATE TABLE comments (
   created_at TEXT NOT NULL,
   FOREIGN KEY(article_id) REFERENCES articles(id)
 ); 
-
+```
 ---
 
 🌐 API Endpoints (pro frontend)
@@ -85,7 +87,7 @@ Vrací celý článek včetně komentářů.
 📝 Formát obsahu článku
 JSON struktura pro bloky:
 
-json
+``` json
 {
   "blocks": [
     {"type":"paragraph","text":"Úvod článku..."},
@@ -94,6 +96,7 @@ json
     {"type":"comparison","items":["Možnost A","Možnost B"]}
   ]
 }
+```
 Frontend načítá a vykresluje jednotlivé bloky podle typu.
 
 ---
