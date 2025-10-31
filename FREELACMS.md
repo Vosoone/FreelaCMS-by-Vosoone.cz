@@ -39,14 +39,11 @@ frontend/ # Separátní frontend
 ├─ article.html # Stránka konkrétního článku
 └─ js/app.js # Volání API a render článků
 
-pgsql
-Zkopírovat kód
-
 ---
 
 ## 🗄️ Databázové tabulky (SQLite)
 
-```sql
+sql
 CREATE TABLE users (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   username TEXT NOT NULL,
@@ -70,7 +67,10 @@ CREATE TABLE comments (
   content TEXT NOT NULL,
   created_at TEXT NOT NULL,
   FOREIGN KEY(article_id) REFERENCES articles(id)
-);
+); 
+
+---
+
 🌐 API Endpoints (pro frontend)
 Seznam článků
 GET /freelacms/src/routes/api.php?action=list
@@ -86,7 +86,6 @@ Vrací celý článek včetně komentářů.
 JSON struktura pro bloky:
 
 json
-Zkopírovat kód
 {
   "blocks": [
     {"type":"paragraph","text":"Úvod článku..."},
@@ -97,6 +96,8 @@ Zkopírovat kód
 }
 Frontend načítá a vykresluje jednotlivé bloky podle typu.
 
+---
+
 🚀 Použití
 Nahraj freelacms/ na server (PHP + SQLite).
 
@@ -105,6 +106,8 @@ Otevři admin/index.php a spravuj články.
 Frontend (mimo složku freelacms/) načítá články přes API a vykresluje je.
 
 API pouze čte data, zápis probíhá přes admin panel.
+
+---
 
 Autor: Vojta
 Licence: Přísná, s uvedením autora a povinným sdílením změn (doporučeno AGPLv3 nebo vlastní přísná licence).
