@@ -1,0 +1,1 @@
+# FreelaCMS-by-Vosoone.cz
